@@ -238,12 +238,12 @@ const BUILD='test';
 const TOPPAD=(BUILD==='poki'&&matchMedia('(hover:none)').matches)?46:0;
 /* ================= text ================= */
 const TXT={
-en:{firstHold:"Hold until ✓, then release",firstRelease:"✓ Release to jump",name:'Pogo Post',shop:'Shop',tag:'Bounce. Balance. Deliver. Don’t drop a thing!',play:'PLAY',levels:'Levels',back:'Back',how:'Hold to charge · release to jump · hold in mid-air to lean forward',
+en:{firstShort:"Hold a little longer",firstHold:"Hold until ✓, then release",firstRelease:"✓ Release to jump",name:'Pogo Post',shop:'Shop',tag:'Bounce. Balance. Deliver. Don’t drop a thing!',play:'PLAY',levels:'Levels',back:'Back',how:'Hold to charge · release to jump · hold in mid-air to lean forward',
 lvN:'Level {n}',chapN:'Chapter {n}',ch1:'Sunny Street',ch2:'Windy Pier',ch3:'Rainy Night',ch4:'Sunset Heights',ch5:'Snowy Town',ch6:'Foggy Harbor',ch7:'Gusty Rooftops',ch8:'Thunder Night',ch9:'Blizzard Pier',ch10:'Misty Towers',ch11:'Gale Docks',ch12:'Wild Weather',ch13:"Rainy Neon",ch14:"Frozen Harbor",ch15:"The Last Delivery",soon:'Coming soon',
 paused:'Paused',resume:'Resume',retry:'Retry',next:'Next level',allDone:'More streets coming soon!',
 win:'Delivered!',finaleTitle:'All deliveries complete',finaleBack:'Back to levels',fail:'Oops!',st1:'Delivered',st2:'Nothing dropped',st3:'Under {n}s',time:'{n}s',
 revive:'📺 Try again from here',skip:'📺 Skip this level',adTest:'Ad goes here (the test build skips ads)',adNo:'No ad available right now. Try again later.',
-t1:'Hold to squish the spring…',t2:'…let go to jump!',t3:'Hold longer = jump further',t4:'Tipping back? Hold in mid-air to lean forward!',balKey:"Hold SPACE to keep your balance",balMouse:"Hold the mouse to keep your balance",balScreen:"Hold the screen to keep your balance",spaceKey:"SPACE",holdMouse:"Hold mouse",holdScreen:"Hold screen",again:"Again!",dailyT:"Daily gift",dailyGot:"+{n} coins · {d}-day streak",dailyNext:"Come back tomorrow: +{n} coins",claim:"Collect",skinNext:"{n} more coins for a new outfit",skinReady:"You can buy a new outfit!",tabSkin:"Outfits",tabPogo:"Pogo sticks",tabTrail:"Trails",tabBox:"Boxes",tabItem:"Items",itTape:"Tape",itTapeD:"Saves one parcel, once",itScope:"Scope",itScopeD:"After 7 failures, circles the predicted landing on this stage’s guide",useOn:"In use",useOff:"Off",tapeSave:"Tape saved a parcel!",have:"Have {n}",holdAir:"Hold!",faceTip:"Tip: hold in mid-air to lean forward and land upright.",t5:'Land upright. Reach the door!',
+t1:'Hold to squish the spring…',t2:'…let go to jump!',t3:'Hold longer = jump further',t4:'Tipping back? Hold in mid-air to lean forward!',balKey:"Tipping back? Hold SPACE to lean forward",balMouse:"Tipping back? Hold the mouse to lean forward",balScreen:"Tipping back? Hold the screen to lean forward",spaceKey:"SPACE",holdMouse:"Hold mouse",holdScreen:"Hold screen",again:"Again!",dailyT:"Daily gift",dailyGot:"+{n} coins · {d}-day streak",dailyNext:"Come back tomorrow: +{n} coins",claim:"Collect",skinNext:"{n} more coins for a new outfit",skinReady:"You can buy a new outfit!",tabSkin:"Outfits",tabPogo:"Pogo sticks",tabTrail:"Trails",tabBox:"Boxes",tabItem:"Items",itTape:"Tape",itTapeD:"Saves one parcel, once",itScope:"Scope",itScopeD:"After 7 failures, circles the predicted landing on this stage’s guide",useOn:"In use",useOff:"Off",tapeSave:"Tape saved a parcel!",have:"Have {n}",holdAir:"Hold!",faceTip:"Tip: hold in mid-air to lean forward and land upright.",t5:'Land upright. Reach the door!',
 t_tramp:'Bounce pads send you sky-high!',t_frag:'Fragile! Land softly and upright.',t_rope:'Clotheslines snag parcels. Stay low!',t_dog:'Wait for the dog, then hop over.',t_cake:'Cake on top! Keep it level.',t_wind:'Tailwind: you fly further.',t_head:'Headwind: charge longer.',t_fan:'Fans push you through the air.',t_long:'Long parcels catch more wind.',t_chick:'The chicken flaps. Land softly!',
 t_rain:'Wet roofs! You slide after landing.',t_move:'Hover pads slide. Time your jump!',t_snow:'Icy roofs! You slide much further after landing.',t_fog:'Thick fog! You can’t see far ahead.',t_gust:'The wind keeps changing! Watch the wind sign.',t_storm:'Thunderstorm! Wet roofs and shifting wind.',t_bull:"Hit the red bullseye for coins. Streaks pay more!",pts:'{n} pts',best:'best {n}',
 endless:'Endless Run',newBest:'New record!',deliv:'Delivered +{n}',t_endless:'Chain bullseyes and deliver at every door!',
@@ -256,12 +256,12 @@ q_rope:['Your parcels are drying on the line.','Clothesline: 1, Courier: 0.','Ni
 q_empty:['Today’s forecast: 100% parcel rain.','Everything delivered… to the street.','The parcels have left the building.'],
 q_win:['Signed, sealed, delivered!','Five-star courier!','Not a scratch. Probably.','Ding dong, parcel!'],
 q_drop:['Delivered! (Mostly.)','Some assembly required.','They’ll never know.']},
-zh:{firstHold:"按住蓄力，看到 ✓ 就松开",firstRelease:"✓ 松开起跳",name:'弹簧快递',shop:'换装',tag:'跳一跳，稳住，送到！一件都不能掉！',play:'开始',levels:'关卡',back:'返回',how:'按住蓄力 · 松开起跳 · 空中按住前倾',
+zh:{firstShort:"再多按一会儿",firstHold:"按住蓄力，看到 ✓ 就松开",firstRelease:"✓ 松开起跳",name:'弹簧快递',shop:'换装',tag:'跳一跳，稳住，送到！一件都不能掉！',play:'开始',levels:'关卡',back:'返回',how:'按住蓄力 · 松开起跳 · 空中按住前倾',
 lvN:'第 {n} 关',chapN:'第 {n} 章',ch1:'阳光街区',ch2:'大风码头',ch3:'雨夜高楼',ch4:'黄昏天台',ch5:'冰雪小镇',ch6:'雾港',ch7:'阵风屋顶',ch8:'雷雨夜',ch9:'暴雪码头',ch10:'迷雾高楼',ch11:'狂风码头',ch12:'极端天气',ch13:"霓虹雨夜",ch14:"冰封港口",ch15:"最后一单",soon:'敬请期待',
 paused:'暂停',resume:'继续',retry:'重来',next:'下一关',allDone:'更多街区即将开放！',
 win:'送达！',finaleTitle:'全程送达',finaleBack:'返回选关',fail:'哎呀！',st1:'送达',st2:'一件不掉',st3:'{n} 秒内',time:'{n} 秒',
 revive:'📺 从这里再来',skip:'📺 跳过这关',adTest:'这里会播放广告（测试版自动跳过）',adNo:'暂时没有广告，请稍后再试。',
-t1:'按住，压弹簧……',t2:'……松开，起跳！',t3:'按得越久，跳得越远',t4:'往后仰了？空中按住往前倾！',balKey:"按住空格保持平衡",balMouse:"按住鼠标保持平衡",balScreen:"按住屏幕保持平衡",spaceKey:"空格",holdMouse:"按住鼠标",holdScreen:"按住屏幕",again:"再来！",dailyT:"每日礼物",dailyGot:"+{n} 金币 · 连续 {d} 天",dailyNext:"明天再来领 +{n} 金币",claim:"领取",skinNext:"再赚 {n} 金币就能换新衣服",skinReady:"金币够了，去换装吧！",tabSkin:"衣服",tabPogo:"弹簧杆",tabTrail:"特效",tabBox:"快递箱",tabItem:"道具",itTape:"胶带",itTapeD:"保住一件快递（用一次）",itScope:"瞄准镜",itScopeD:"同关失败满 7 次后，在辅助线上圈出预计落点",useOn:"使用中",useOff:"不用",tapeSave:"胶带救回一件！",have:"有 {n} 个",holdAir:"按住！",faceTip:"提示：落地前在空中按住，身体会往前扳正。",t5:'站正落地，送到门口！',
+t1:'按住，压弹簧……',t2:'……松开，起跳！',t3:'按得越久，跳得越远',t4:'往后仰了？空中按住往前倾！',balKey:"后仰了！按住空格往前倾",balMouse:"后仰了！按住鼠标往前倾",balScreen:"后仰了！按住屏幕往前倾",spaceKey:"空格",holdMouse:"按住鼠标",holdScreen:"按住屏幕",again:"再来！",dailyT:"每日礼物",dailyGot:"+{n} 金币 · 连续 {d} 天",dailyNext:"明天再来领 +{n} 金币",claim:"领取",skinNext:"再赚 {n} 金币就能换新衣服",skinReady:"金币够了，去换装吧！",tabSkin:"衣服",tabPogo:"弹簧杆",tabTrail:"特效",tabBox:"快递箱",tabItem:"道具",itTape:"胶带",itTapeD:"保住一件快递（用一次）",itScope:"瞄准镜",itScopeD:"同关失败满 7 次后，在辅助线上圈出预计落点",useOn:"使用中",useOff:"不用",tapeSave:"胶带救回一件！",have:"有 {n} 个",holdAir:"按住！",faceTip:"提示：落地前在空中按住，身体会往前扳正。",t5:'站正落地，送到门口！',
 t_tramp:'踩弹床，弹得超高！',t_frag:'易碎品！落地要轻、要正。',t_rope:'晾衣绳会勾走包裹，小跳过去！',t_dog:'等狗走开，再跳过去。',t_cake:'顶上是蛋糕，别让它歪！',t_wind:'顺风：飞得更远。',t_head:'逆风：多蓄一会儿力。',t_fan:'大风扇会把你吹着走。',t_long:'超长件更兜风。',t_chick:'活鸡会扑腾，落地要稳！',
 t_rain:'下雨路滑！落地后会往前滑一段。',t_move:'悬浮板会来回滑，看准再跳！',t_snow:'屋顶结冰了！落地后会滑得更远。',t_fog:'大雾！看不清远处，小心前进。',t_gust:'风向一直在变，看右上角的风向牌！',t_storm:'雷雨！屋顶湿滑，风向还会变。',t_bull:"踩中红色靶心得金币，连中给得更多！",pts:'{n} 分',best:'最高 {n}',
 endless:'无尽模式',newBest:'新纪录！',deliv:'送达 +{n}',t_endless:'连踩靶心，沿路送货，看你能跳多远！',
@@ -607,7 +607,7 @@ function land(s,L,i,pvy){
  for(const tr of L.tramps){if(tr[2]===p[2]&&s.x>=tr[0]-6&&s.x<=tr[0]+tr[1]+6){s.vy=Math.max(-pvy*0.9,TRAMP_V);s.om=-s.th*1.5;s.psv-=0.5;ev(s,'bounce');return}}
  const th=s.th,impact=-pvy;
  if(Math.abs(th)>(!L.endless&&L.i<1?CRASH_EASY:CRASH_TH)){s.y=p[2];die(s,'face');return}
- s.on=i;s.y=p[2];s.vy=0;
+ s.on=i;s.y=p[2];s.vy=0;if(i>0)s.firstShort=false;
  const q=Math.abs(th),hard=q>0.42||impact>1350;
  s.psv+=th*5.5+s.vx*0.0016+(rnd(s)-0.5)*0.5*(impact/900);
  if(q<0.12){s.psv*=0.25;s.psi*=0.4} // perfect landing: the tower settles straight away
@@ -632,7 +632,10 @@ function step(s,L,hold){
  const hasLong=s.stack.some(p=>p.t==='long'),mul=hasLong?2.5:1;
  if(s.on>=0){
   if(hold&&!s.needRel){if(!s.charging){s.charging=true;s.charge=0;ev(s,'charge')}s.charge=Math.min(1,s.charge+dt/CHARGE_T)}
-  else if(s.charging)jump(s);
+  else if(s.charging){
+   if(L.tut&&s.on===0&&s.lastP===0)s.firstShort=firstJumpLandingX(s)<L.plats[1][0]-6;
+   jump(s);
+  }
   if(s.on>=0){
    const p=L.plats[s.on];if(p[4])s.x+=PX(p,s.t)-PX(p,s.t-DT);
    if(s.vx){s.x+=s.vx*dt;s.vx*=Math.exp(-(L.snow?SNOW_F:RAIN_F)*dt);if(Math.abs(s.vx)<5)s.vx=0;const px=PX(p,s.t);if(s.x<px-6||s.x>px+p[1]+6){s.on=-1;s.vy=0;s.om=s.vx*0.004;ev(s,'slip')}}
@@ -977,6 +980,8 @@ function onCrash(why){recordFailure(GS.L);const s=GS.s;if(why==='fall'&&!seaHere
  s.stack=[];failsHere++;
  GS.quip=why==='face'&&AIRN<3?T('faceTip'):pickQ('q_'+why);if(why==='dog')SFX.bark();
  const drop=why==='wall'||why==='fall',first=drop&&!store.get('fell1',0),intro=GS.L.tut&&s.lastP===0;if(first)store.set('fell1',1);
+ const shortDrop=intro&&s.firstShort&&(drop||why==='sea');
+ if(shortDrop)GS.quip=T('firstShort');
  if(repeat&&why==='face')GS.quip=T('faceTip');
  const quickRetries=quickRetryLimit&&!GS.L.endless?store.get('quickRetryUsed',0):0;
  const quickRetry=!GS.L.endless&&(quickRetryLimit?quickRetries<quickRetryLimit:GS.L.i<QUICK_LV);
@@ -986,7 +991,8 @@ function onCrash(why){recordFailure(GS.L);const s=GS.s;if(why==='fall'&&!seaHere
   setTimeout(()=>{if(GS.mode==='crash'&&GS.s===s){
   restart();
   const hint=why==='face'?'faceTip':why==='dog'?'t_dog':why==='rope'?'t_rope':'t3';
-  if(intro&&drop){showTip(T('firstHold'),2);GS.retryHint=true}
+  if(shortDrop){GS.s.firstShort=true;showTip(T('firstShort'),2)}
+  else if(intro&&drop){showTip(T('firstHold'),2);GS.retryHint=true}
   else if(repeat){showTip(T(hint),2);GS.retryHint=true}
   }},quickRetryLimit?650:first&&!GS.L.tut?3300:800);
  }else setTimeout(()=>{if(GS.mode==='crash'&&GS.s===s)showFail()},why==='wall'?1900:1500)}
@@ -1145,13 +1151,14 @@ function update(rdt){
   if(GS.L.endless){ensure(GS.L,s.x);const tp=GS.L.plats[Math.max(0,s.on>=0?s.on:s.lastP)][3],w=GS.thw;for(let k=0;k<3;k++)w[k]+=((k===tp?1:0)-w[k])*Math.min(1,rdt*1.6)}
   if(GS.airSlow>0){
    if(GS.hold||s.on>=0||GS.mode!=='play')GS.airSlow=0;
-   else{GS.airSlow=Math.max(0,GS.airSlow-rdt);dt*=0.22}
+   else dt=0; // Keep the first balance cue visible until the player presses.
   }
   GS.acc+=dt;let n=0;
   while(GS.acc>=DT&&n<12){if(GS.autoFn&&GS.mode==='play')GS.hold=GS.autoFn(s);step(s,GS.L,GS.mode==='play'&&GS.hold);GS.acc-=DT;n++;handleEvents();seaCheck(s)}
   // mid-air lean coaching: until the player has saved 3 landings by holding in the air, point it out the moment they start tipping back
   if(GS.mode==='play'&&s.on<0&&GS.hold&&!s.needRel&&(s.th<-0.12||GS.coached))GS.airUsed=true;
-  if(GS.mode==='play'&&(AIRN<3||(!GS.L.endless&&GS.L.i<AIR_LV))&&s.on<0&&!GS.airUsed&&!GS.coached&&s.vy<0&&s.th<-0.22){GS.coached=true;GS.coachT=1.6;if(AIRN<1&&!GS.hold){GS.airSlow=1;hideTip()}}
+  const firstBalance=GS.L.tut&&s.lastP===0;
+  if(GS.mode==='play'&&(AIRN<3||(!GS.L.endless&&GS.L.i<AIR_LV))&&s.on<0&&!GS.airUsed&&!GS.coached&&s.vy<0&&s.th<(firstBalance?-0.08:-0.22)){GS.coached=true;GS.coachT=1.6;if(!GS.hold){GS.airSlow=1;hideTip()}}
   if(GS.coachT>0)GS.coachT-=rdt;
   {const tq=TRAILS[COS.trail.sel];if(tq&&tq.k&&GS.mode==='play'&&s.on<0){GS.trT=(GS.trT||0)-rdt;if(GS.trT<=0){GS.trT=tq.k==='bub'?0.07:0.045;
    GS.fx.push({kind:'tr',k:tq.k,x:s.x-6+Math.random()*12,y:s.y+4+Math.random()*10,vx:-30+Math.random()*60,vy:tq.k==='bub'?40:-20+Math.random()*40,t:0,life:0.75,rot:Math.random()*6,hue:(GS.time*240)%360,col:['#ff4f6d','#ffc23d','#3fbf88','#3d7bff','#8b5cf6'][Math.random()*5|0]})}}}
@@ -1165,7 +1172,7 @@ function update(rdt){
   if(GS.mode==='play'&&GS.tutStep){const st=GS.tutStep;
    if(st<=3&&s.on===0&&s.lastP===0){
     const input=GS.inp||(matchMedia('(pointer:coarse)').matches?'touch':'key');
-    const hint=T(firstJumpReady(s,GS.L)?'firstRelease':LANG==='zh'||LANG==='en'?{key:'firstKey',mouse:'firstMouse',touch:'firstTouch'}[input]:'firstHold');
+    const hint=T(firstJumpReady(s,GS.L)?'firstRelease':s.firstShort?'firstShort':LANG==='zh'||LANG==='en'?{key:'firstKey',mouse:'firstMouse',touch:'firstTouch'}[input]:'firstHold');
     GS.tutStep=s.charging?2:1;
     if($('tip').hidden||$('tip').textContent!==hint)showTip(hint);
    }
@@ -1322,7 +1329,6 @@ function render(){
   for(const r of L.ropes)drawRope(c,r);
   if(GS.mode==='play'&&GS.s){const w=windAt(L,GS.s.x,GS.s.t);if(w)drawWind(c,w)}
   drawGoal(c,L);drawTargets(c,L);
-  if(GS.mode==='play'&&L.tut&&GS.s.lastP===0)drawFirstRoof(c,GS.s,L);
   const s=GS.s;
   for(const d of L.dogs)drawDog(c,d,s?s.t:GS.time);
   for(const d of GS.debris)if(d.kind==='hang')drawHang(c,d,L);
@@ -2132,32 +2138,26 @@ function drawTiltGauge(c,s){const z=S*GS.cam.z,X=W(s.x),Y=H(s.y)+26*z;const a=s.
 // player when to release. This never changes the jump or draws an aim line.
 function firstJumpReady(s,L){
  if(!L.tut||s.on!==0||s.lastP!==0||!s.charging)return false;
- const p=L.plats[1],v=V0+V1*s.charge,vx=v*Math.sin(LAUNCH),vy=v*Math.cos(LAUNCH);
+ const p=L.plats[1],x=firstJumpLandingX(s);
+ return x>=p[0]+2&&x<=p[0]+p[1]-2;
+}
+function firstJumpLandingX(s){
+ const v=V0+V1*s.charge,vx=v*Math.sin(LAUNCH),vy=v*Math.cos(LAUNCH);
  // At equal travel heights the semi-implicit step hits the roof on this tick.
  const n=Math.ceil(2*vy/(G*DT)-1);
  // Keep the cue safely on the roof rather than relying on edge collision slack.
- const x=s.x+vx*DT*n;
- return x>=p[0]+2&&x<=p[0]+p[1]-2;
-}
-function drawFirstRoof(c,s,L){
- const p=L.plats[1],z=S*GS.cam.z,X=W(p[0]+20),Y=H(p[2])-14*z;
- if(X<-20||X>CW+20)return;
- const ready=firstJumpReady(s,L);
- c.save();c.lineJoin='round';c.lineWidth=Math.max(2,2.4*z);c.strokeStyle=INK;
- c.fillStyle=ready?'#42e4a2':'#ffd36e';
- c.beginPath();c.moveTo(X-10*z,Y-8*z);c.lineTo(X+10*z,Y-8*z);
- c.lineTo(X,Y+4*z);c.closePath();c.fill();c.stroke();
- c.restore();
+ return s.x+vx*DT*n;
 }
 function drawCharge(c,s){ // big charge meter left of the courier (no aim line: this is what the player reads), with a marker at the last jump's charge
  const z=S*GS.cam.z,bw=24*z,h=112*z,X=W(s.x)-58*z,Y=H(s.y)+6*z,k=s.charging?s.charge:0;c.save();if(!s.charging)c.globalAlpha=0.55;
  c.lineWidth=LW*1.4;c.strokeStyle=INK;
- if(s.charge>=1&&s.charging){const a=0.5+0.5*Math.sin(GS.time*28);c.save();c.shadowColor='#ff4f6d';c.shadowBlur=18*z*a;c.strokeStyle=`rgba(255,79,109,${0.5+0.5*a})`;c.lineWidth=LW*3;rr(c,X-bw/2,Y-h,bw,h,bw/2);c.stroke();c.restore()}
+ const ready=firstJumpReady(s,GS.L);
+ if(!ready&&s.charge>=1&&s.charging){const a=0.5+0.5*Math.sin(GS.time*28);c.save();c.shadowColor='#ff4f6d';c.shadowBlur=18*z*a;c.strokeStyle=`rgba(255,79,109,${0.5+0.5*a})`;c.lineWidth=LW*3;rr(c,X-bw/2,Y-h,bw,h,bw/2);c.stroke();c.restore()}
  c.fillStyle='rgba(255,255,255,0.92)';rr(c,X-bw/2,Y-h,bw,h,bw/2);c.fill();c.stroke();
- if(k>0){const g=c.createLinearGradient(0,Y,0,Y-h);g.addColorStop(0,'#3fbf88');g.addColorStop(0.55,'#ffc23d');g.addColorStop(1,'#ff4f6d');c.fillStyle=g;const ih=(h-6*z)*k;rr(c,X-bw/2+3*z,Y-3*z-ih,bw-6*z,ih,Math.min((bw-6*z)/2,ih/2));c.fill()}
+ if(k>0){const g=c.createLinearGradient(0,Y,0,Y-h);g.addColorStop(0,'#3fbf88');g.addColorStop(0.55,'#ffc23d');g.addColorStop(1,'#ff4f6d');c.fillStyle=ready?'#42e4a2':g;const ih=(h-6*z)*k;rr(c,X-bw/2+3*z,Y-3*z-ih,bw-6*z,ih,Math.min((bw-6*z)/2,ih/2));c.fill()}
  c.strokeStyle='rgba(43,35,64,0.35)';c.lineWidth=2*z;for(const q of [0.25,0.5,0.75]){const y=Y-3*z-(h-6*z)*q;c.beginPath();c.moveTo(X-bw/2+4*z,y);c.lineTo(X-bw/2+9*z,y);c.moveTo(X+bw/2-9*z,y);c.lineTo(X+bw/2-4*z,y);c.stroke()}
  if(GS.lastCh!=null){const y=Y-3*z-(h-6*z)*GS.lastCh,x0=X+bw/2+2*z;c.globalAlpha=1;c.fillStyle='#fff';c.strokeStyle=INK;c.lineWidth=LW;c.beginPath();c.moveTo(x0,y);c.lineTo(x0+11*z,y-7*z);c.lineTo(x0+11*z,y+7*z);c.closePath();c.fill();c.stroke()}
- if(s.charging){c.globalAlpha=1;c.font=`900 ${15*z}px Nunito,sans-serif`;c.textAlign='center';c.textBaseline='bottom';c.lineWidth=4*z;c.strokeStyle=INK;const t=Math.round(k*100)+'%';c.strokeText(t,X,Y-h-4*z);c.fillStyle=firstJumpReady(s,GS.L)?'#42e4a2':k>=1?'#ff4f6d':'#fff';c.fillText(t,X,Y-h-4*z)}
+ if(s.charging){c.globalAlpha=1;c.font=`900 ${15*z}px Nunito,sans-serif`;c.textAlign='center';c.textBaseline='bottom';c.lineWidth=4*z;c.strokeStyle=INK;const t=Math.round(k*100)+'%';c.strokeText(t,X,Y-h-4*z);c.fillStyle=ready?'#42e4a2':k>=1?'#ff4f6d':'#fff';c.fillText(t,X,Y-h-4*z)}
  c.restore()}
 function traceJump(s,L){
  const speed=V0+V1*s.charge;
