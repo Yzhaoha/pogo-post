@@ -6,6 +6,7 @@ TXT.zh.name='蹦蹦快递';LANG='zh';
 applyText();
 GS.L=LEVELS[0];GS.s=newState(GS.L,1);GS.cam.x=200;GS.cam.y=100;
 requestAnimationFrame(frame);
+Rank.save(EB); // a best from before the friend board existed
 // first visit drops straight into level 1 (the tutorial)
 setTimeout(()=>{if(!LP[0])startLevel(0);else goTitle()},Math.max(0,UI.splashEnd-performance.now()-300)); // after the 健康游戏忠告 screen
 // browser preview only: hooks for automated checks

@@ -31,6 +31,23 @@ try{P.showShareMenu&&P.showShareMenu({withShareTicket:false,menus:['shareAppMess
 try{P.onShareAppMessage&&P.onShareAppMessage(()=>({title:'踩着跳跳杆送快递，一件都不能掉！来试试《蹦蹦快递》'}))}catch(e){}
 try{P.onShareTimeline&&P.onShareTimeline(()=>({title:'蹦蹦快递：一件都不能掉！'}))}catch(e){}
 
+/* 微信好友排行（开放数据域）：只排无尽模式最高分。分数存在微信的好友云存储（setUserCloudStorage），
+ * 好友数据只有开放数据域（mini/open.js）读得到，它把榜单画在共享画布上，面板（drawRank）再贴过来。
+ * 抖音没有这一套，不显示排行按钮。 */
+const Rank={ok:PLAT!=='tt'&&!!(P.getOpenDataContext&&P.setUserCloudStorage),odc:null,from:'title',size:'',
+ ctx(){if(!this.odc&&this.ok)try{this.odc=P.getOpenDataContext()}catch(e){this.ok=false}return this.odc},
+ canvas(){const o=this.ctx();return o&&o.canvas},
+ post(m){const o=this.ctx();if(o)try{o.postMessage(m)}catch(e){}},
+ // upload a new best (only when it beats what we already sent; pp_rkSent)
+ save(n){if(!this.ok||!(n>0)||n<=store.get('rkSent',0))return;
+  try{P.setUserCloudStorage({KVDataList:[{key:'eb',value:JSON.stringify({wxgame:{score:n,update_time:Date.now()/1000|0}})}],success:()=>store.set('rkSent',n)})}catch(e){}},
+ open(from){if(!this.ctx())return;this.save(EB);this.from=from;this.size='';showLayer('rankL')},
+ // called while drawing: size the shared canvas to the panel and ask the open data context to (re)draw
+ box(x,y,w,h){const k=Math.min(3,DPR||2),cw=Math.round(w*k),ch=Math.round(h*k),key=cw+'x'+ch;if(key===this.size)return;this.size=key;
+  const cv=this.canvas();if(cv){cv.width=cw;cv.height=ch}this.post({cmd:'show',w,h})},
+ close(){this.post({cmd:'hide'});this.size='';showLayer(this.from)}};
+{const sf=showFail;showFail=function(){sf();if(GS.L.endless)Rank.save(EB)}}
+
 /* ================= input ================= */
 // audio must never block input: on some phones the WebAudio context throws on create / resume
 function acSafe(){try{ac()}catch(e){console.error('audio',e)}}

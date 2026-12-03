@@ -25,7 +25,8 @@ const ph=document.getElementById('ph'),desk=innerWidth>600;
 const W=desk?390:innerWidth,H=desk?Math.min(844,innerHeight-40):innerHeight,SB=desk?44:0;
 Object.assign(ph.style,{width:W+'px',height:H+'px',left:(innerWidth-W)/2+'px',top:(innerHeight-H)/2+'px',borderRadius:desk?'36px':'0'});
 const cap=document.getElementById('cap');Object.assign(cap.style,{right:'8px',top:(SB+4)+'px'});if(!desk)document.getElementById('sb').style.display='none';else document.getElementById('note').style.display='block';
-const T={start:[],end:[],cancel:[]};let first=true;
+const T={start:[],end:[],cancel:[]};let first=true,odc=null,mine=null;
+const FRIENDS=['小王','阿杰','Lily','老陈','跳跳','快递小哥','可可','大熊'].map((n,i)=>({nickname:n,avatarUrl:'',KVDataList:[{key:'eb',value:JSON.stringify({wxgame:{score:[86,63,58,41,33,27,12,5][i]}})}]}));
 function mkTouch(e){const r=ph.getBoundingClientRect();const t={clientX:e.clientX-r.left,clientY:e.clientY-r.top,identifier:e.pointerId};return t}
 const down=new Map();
 ph.addEventListener('pointerdown',e=>{e.preventDefault();const t=mkTouch(e);down.set(e.pointerId,t);T.start.forEach(f=>f({touches:[...down.values()],changedTouches:[t]}))});
@@ -42,6 +43,13 @@ window.__fakeP={
  getSystemInfoSync:()=>({windowWidth:W,windowHeight:H,pixelRatio:Math.min(3,devicePixelRatio||2),statusBarHeight:SB,platform:'devtools',safeArea:{top:SB,bottom:H-(desk?20:0)}}),
  getMenuButtonBoundingClientRect:()=>({top:SB+4,bottom:SB+36,left:W-95,right:W-8,width:87,height:32}),
  createImage(){return new Image()},
+ // fake friend board: the open data context script (open.js) runs on its own canvas with a fake wx
+ getOpenDataContext(){if(!odc){const cv=document.createElement('canvas');let L=null;
+   window.__openDC({getSharedCanvas:()=>cv,onMessage:f=>L=f,createImage:()=>new Image(),
+    getFriendCloudStorage(o){setTimeout(()=>o.success({data:FRIENDS.concat(mine?[mine]:[])}),150)},
+    getUserInfo(o){o.success({data:[{nickName:'我',avatarUrl:''}]})}});
+   odc={canvas:cv,postMessage:m=>setTimeout(()=>L&&L(m),0)}}return odc},
+ setUserCloudStorage(o){mine={nickname:'我',avatarUrl:'',KVDataList:o.KVDataList};o.success&&o.success()},
  createCanvas(){const c=document.createElement('canvas');if(first){first=false;ph.insertBefore(c,ph.firstChild)}return c},
  getStorageSync:k=>{const v=localStorage.getItem('mini_'+k);return v==null?'':v},setStorageSync:(k,v)=>localStorage.setItem('mini_'+k,v),
  onTouchStart:f=>T.start.push(f),onTouchEnd:f=>T.end.push(f),onTouchCancel:f=>T.cancel.push(f),onTouchMove(){},
@@ -51,6 +59,7 @@ window.__fakeP={
  createRewardedVideoAd:fakeAd,createInterstitialAd:fakeAd};
 })();
 </script>
+<script src="open.js"></script>
 <script src="game.js"></script>
 </body>
 </html>

@@ -68,6 +68,9 @@ assert not re.search(r'\.connect\([^()]*\)\.connect', game), 'chained connect() 
 game = game.replace('.naturalWidth', '.width').replace('.naturalHeight', '.height')
 bad = re.findall(r'.{0,30}(?:\?\?|\?\.(?=[A-Za-z_$\[(])).{0,10}', game)
 assert not bad, 'newer syntax left in game.js, rewrite it: %r' % bad
+# WeChat friend board: the open data context (its own small script; Douyin has no such thing)
+opendc = part('open.js')
+assert not re.findall(r'\?\?|\?\.(?=[A-Za-z_$\[(])', opendc), 'newer syntax in mini/open.js'
 
 game_json = {'deviceOrientation': 'portrait', 'showStatusBar': False, 'networkTimeout': {'request': 5000}}
 projects = {
@@ -80,7 +83,12 @@ for name, proj in projects.items():
     d = root / 'dist' / name
     d.mkdir(parents=True, exist_ok=True)
     (d / 'game.js').write_text(game, encoding='utf-8')
-    (d / 'game.json').write_text(json.dumps(game_json, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+    gj = dict(game_json)
+    if name == 'wechat':
+        gj['openDataContext'] = 'openDataContext'
+        (d / 'openDataContext').mkdir(exist_ok=True)
+        (d / 'openDataContext' / 'index.js').write_text(opendc, encoding='utf-8')
+    (d / 'game.json').write_text(json.dumps(gj, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     (d / 'project.config.json').write_text(json.dumps(proj, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     print(name, len(game.encode()), 'bytes ->', d.relative_to(root))
 
@@ -88,4 +96,5 @@ pv = root / 'mini-preview'
 pv.mkdir(exist_ok=True)
 (pv / 'game.js').write_text(game, encoding='utf-8')
 (pv / 'index.html').write_text(part('preview.html'), encoding='utf-8')
+(pv / 'open.js').write_text('window.__openDC=function(wx){\n' + opendc + '\n};\n', encoding='utf-8')
 print('preview ->', pv.relative_to(root))

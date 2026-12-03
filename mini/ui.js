@@ -2,7 +2,7 @@
 /* 小游戏版界面：小游戏里没有网页元素，所有面板和按钮都画在画布上。
  * 状态仍记在 $('id') 的替身对象上（hidden / textContent / disabled / onclick），
  * 所以游戏其余代码不用改；UI.draw() 每帧把当前打开的面板画出来，并登记可点区域。 */
-const LAYERS=['title','mapL','shopL','pauseL','winL','failL'];
+const LAYERS=['title','mapL','shopL','pauseL','winL','failL','rankL'];
 const C_O='#ff6b4a',C_Y='#ffc23d',C_G='#3fbf88',C_SEC='#8b7bd8',C_CARD='#fffdf8',C_INK='#2b2340';
 const FONT='"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif';
 const UI={hits:[],press:null,t0:0,win:null,fail:null,nope:null,tipAt:0};
@@ -33,6 +33,8 @@ let shopTab='skin';
 function buyFx(id){tone(180,120,0.15,'square',0.06);UI.nope={id,t:performance.now()}}
 function openShop(){gp(false);if(!Ads.busy)$('sAd').disabled=false;$('sAd').hidden=!Ads.has();showLayer('shopL')}
 $('tShop').onclick=()=>{SFX.click();openShop()};$('sBack').onclick=()=>goTitle();$('sAd').onclick=()=>Ads.rewarded(ok=>{if(ok){addCoins(60);SFX.star(1);openShop()}},$('sAd'));
+$('tRank').onclick=()=>{SFX.click();Rank.open('title')};$('fRank').onclick=()=>{SFX.click();Rank.open('failL')};
+$('rkBack').onclick=()=>Rank.close();$('rkPrev').onclick=()=>Rank.post({cmd:'page',d:-1});$('rkNext').onclick=()=>Rank.post({cmd:'page',d:1});
 $('tPlay').onclick=()=>{SFX.click();startLevel(curLevel())};$('tMap').onclick=()=>openMap();$('tEnd').onclick=()=>{SFX.click();startEndless()};
 function pause(){if(GS.mode!=='play')return;GS.mode='paused';GS.hold=false;chargeSnd(false);gp(false);$('pSub').textContent=GS.L.endless?T('endless'):T('lvN',{n:GS.L.i+1});showLayer('pauseL')}
 function resume(){if(GS.mode!=='paused')return;GS.mode='play';GS.s.needRel=true;showLayer(null);$('pauseB').hidden=false;gp(true)}
@@ -114,7 +116,8 @@ function drawTitle(c,now){const k=ease((now-UI.t0)/400);c.save();
  c.save();c.globalAlpha=k;
  ui.btn(c,'tPlay',x,y,w,60,{label:T('play'),small:T('lvN',{n:curLevel()+1})});y+=75;
  ui.btn(c,'tEnd',x,y,w,EB?60:50,{label:T('endless'),small:EB?T('best',{n:EB}):null,bg:C_Y,fg:C_INK});y+=(EB?60:50)+15;
- const hw=(w-10)/2;ui.btn(c,'tMap',x,y,hw,40,{label:T('levels'),bg:C_SEC,fs:17});ui.btn(c,'tShop',x+hw+10,y,hw,40,{label:T('shop'),coin:COINS,bg:C_SEC,fs:17});
+ if(Rank.ok){const bw=(w-20)*0.3,sw=w-20-bw*2;ui.btn(c,'tMap',x,y,bw,40,{label:T('levels'),bg:C_SEC,fs:17});ui.btn(c,'tShop',x+bw+10,y,sw,40,{label:T('shop'),coin:COINS,bg:C_SEC,fs:17});ui.btn(c,'tRank',x+bw+sw+20,y,bw,40,{label:'🏆 排行',bg:C_SEC,fs:17})}
+ else{const hw=(w-10)/2;ui.btn(c,'tMap',x,y,hw,40,{label:T('levels'),bg:C_SEC,fs:17});ui.btn(c,'tShop',x+hw+10,y,hw,40,{label:T('shop'),coin:COINS,bg:C_SEC,fs:17})}
  ui.text(c,'🎁 '+gift,CW/2,y+66,{size:13,weight:800,color:C_INK,stroke:'rgba(255,253,248,0.8)',sw:4});c.restore()}
 function drawPanelLayer(c,h,fn,dim){if(dim!==false)ui.dim(c);const w=Math.min(400,CW-32),x=CW/2-w/2,y=Math.max(SAFE.top,(CH-h)/2);ui.panel(c,x,y,w,h);fn(x+20,y+20,w-40)}
 function drawPause(c){drawPanelLayer(c,212,(x,y,w)=>{ui.text(c,T('paused'),x+w/2,y+16,{size:26});ui.text(c,$('pSub').textContent,x+w/2,y+48,{size:15,weight:800,color:'rgba(43,35,64,0.75)'});
@@ -132,7 +135,7 @@ function drawWin(c,now){const d=UI.win;if(!d)return;const age=(now-UI.t0)/1000;c
   ui.text(c,'🎁 '+T('dailyNext',{n:g.daily}),x+w/2,yy+10,{size:14,weight:800});yy+=34;
   ui.btn(c,'wNext',x,yy,w,48,{label:$('wNext').textContent});yy+=60;const hw=(w-10)/2;ui.btn(c,'wRetry',x,yy,hw,40,{label:T('retry'),bg:C_SEC,fs:17});ui.btn(c,'wMap',x+hw+10,yy,hw,40,{label:T('levels'),bg:C_SEC,fs:17})},false)}
 function drawFail(c){const d=UI.fail;if(!d)return;const w0=Math.min(400,CW-32)-40,ql=ui.wrap(c,d.quip,w0,17);
- const bts=[['fRetry',T('retry'),C_O,'#fff',48]];if(!$('fRevive').hidden)bts.push(['fRevive',T('revive'),C_G,'#fff',44]);if(!$('fSkip').hidden)bts.push(['fSkip',T('skip'),C_Y,C_INK,44]);bts.push(['fMap',$('fMap').textContent,C_SEC,'#fff',40]);
+ const bts=[['fRetry',T('retry'),C_O,'#fff',48]];if(!$('fRevive').hidden)bts.push(['fRevive',T('revive'),C_G,'#fff',44]);if(!$('fSkip').hidden)bts.push(['fSkip',T('skip'),C_Y,C_INK,44]);if(d.endless&&Rank.ok)bts.push(['fRank','🏆 好友排行',C_Y,C_INK,44]);bts.push(['fMap',$('fMap').textContent,C_SEC,'#fff',40]);
  const h=20+34+ql.length*22+10+(d.endless?32:0)+bts.reduce((a,b)=>a+b[4]+12,0)+12;
  drawPanelLayer(c,h,(x,y,w)=>{ui.text(c,T('fail'),x+w/2,y+16,{size:26});let yy=y+40;ql.forEach(l=>{ui.text(c,l,x+w/2,yy+11,{size:17,color:'#8b5cf6'});yy+=22});yy+=10;
   if(d.endless){const s=T('pts',{n:d.score})+'  ·  '+(d.newBest?'🏆 '+T('newBest'):T('best',{n:d.best}))+(d.coins?'  ·  +'+d.coins:'');ui.text(c,s,x+w/2,yy+12,{size:18,color:C_O});yy+=32}
@@ -191,6 +194,12 @@ function drawShop(c,now){const w=Math.min(440,CW-32),gw=w-40,items=shopTab==='it
  y+=rows*(ch+8)+4;
  if(showAd){const lab='📺 +60';ui.btn(c,'sAd',x,y,gw,44,{label:lab,bg:C_G,fs:17,disabled:$('sAd').disabled});y+=56}
  ui.btn(c,'sBack',x,y,gw,40,{label:T('back'),bg:C_SEC,fs:17})}
+// 好友排行面板：榜单由开放数据域画在共享画布上（mini/open.js），这里只画外框和按钮，再把共享画布贴进来
+function drawRank(c){const w=Math.min(400,CW-32),bh=Math.min(6*58+24,CH-SAFE.top-20-20-34-28-56-40),h=20+34+28+bh+12+44+12+40+16;
+ drawPanelLayer(c,h,(x,y,w)=>{ui.text(c,'🏆 好友排行',x+w/2,y+16,{size:26});ui.text(c,'无尽模式最高分（跳过的楼数）',x+w/2,y+46,{size:13,weight:800,color:'rgba(43,35,64,0.7)'});
+  const by=y+62;Rank.box(x,by,w,bh);const cv=Rank.canvas();if(cv&&cv.width)c.drawImage(cv,x,by,w,bh);
+  let yy=by+bh+12;const hw=(w-10)/2;ui.btn(c,'rkPrev',x,yy,hw,44,{label:'上一页',bg:C_SEC,fs:17});ui.btn(c,'rkNext',x+hw+10,yy,hw,44,{label:'下一页',bg:C_SEC,fs:17});yy+=56;
+  ui.btn(c,'rkBack',x,yy,w,40,{label:T('back'),bg:C_O,fs:17})})}
 function drawGift(c){drawPanelLayer(c,170,(x,y,w)=>{ui.text(c,'🎁 '+T('dailyT'),x+w/2,y+16,{size:26});ui.text(c,$('gTxt').textContent,x+w/2,y+58,{size:19,weight:800});
  ui.btn(c,'gOk',x,y+86,w,46,{label:T('claim'),bg:C_Y,fg:C_INK})})}
 function drawTip(c,now){const e=$('tip');if(e.hidden)return;const k=ease((now-UI.tipAt)/300),mw=Math.min(380,CW*0.9)-28,ls=ui.wrap(c,e.textContent,mw,17);
@@ -220,7 +229,7 @@ function drawUI(c){UI.hits=[];const now=performance.now();c.save();c.setTransfor
  if(now<UI.splashEnd){drawSplash(c,now);c.restore();ui.hit('splash',0,0,CW,CH,()=>{});return}
  const top=SAFE.top;if(!$('pauseB').hidden)iconBtn(c,'pauseB',10,top,'II');if(!$('muteB').hidden)iconBtn(c,'muteB',$('pauseB').hidden?10:64,top,$('muteB').textContent);
  drawTip(c,now);
- if(!$('title').hidden)drawTitle(c,now);else if(!$('mapL').hidden)drawMap(c,now);else if(!$('shopL').hidden)drawShop(c,now);else if(!$('pauseL').hidden)drawPause(c);else if(!$('winL').hidden)drawWin(c,now);else if(!$('failL').hidden)drawFail(c);
+ if(!$('title').hidden)drawTitle(c,now);else if(!$('mapL').hidden)drawMap(c,now);else if(!$('shopL').hidden)drawShop(c,now);else if(!$('pauseL').hidden)drawPause(c);else if(!$('winL').hidden)drawWin(c,now);else if(!$('failL').hidden)drawFail(c);else if(!$('rankL').hidden)drawRank(c);
  if(!$('giftL').hidden){UI.hits=[];drawGift(c)}
  c.restore()}
 // true when a panel is open: taps go to the panel, not to the courier
