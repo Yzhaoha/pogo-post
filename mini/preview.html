@@ -41,6 +41,7 @@ function fakeAd(){const L={close:[],err:[]};const el=document.getElementById('ad
 window.__fakeP={
  getSystemInfoSync:()=>({windowWidth:W,windowHeight:H,pixelRatio:Math.min(3,devicePixelRatio||2),statusBarHeight:SB,platform:'devtools',safeArea:{top:SB,bottom:H-(desk?20:0)}}),
  getMenuButtonBoundingClientRect:()=>({top:SB+4,bottom:SB+36,left:W-95,right:W-8,width:87,height:32}),
+ createImage(){return new Image()},
  createCanvas(){const c=document.createElement('canvas');if(first){first=false;ph.insertBefore(c,ph.firstChild)}return c},
  getStorageSync:k=>{const v=localStorage.getItem('mini_'+k);return v==null?'':v},setStorageSync:(k,v)=>localStorage.setItem('mini_'+k,v),
  onTouchStart:f=>T.start.push(f),onTouchEnd:f=>T.end.push(f),onTouchCancel:f=>T.cancel.push(f),onTouchMove(){},

@@ -39,6 +39,7 @@ const document={hidden:false,title:'',documentElement:{lang:'zh-CN'},
   if(t==='canvas')return P.createCanvas();
   if(t==='img')return P.createImage();
   return el('_'+t)}};
+function Image(){return P.createImage()} // `new Image()` hands back the platform image
 const localStorage={getItem(k){try{const v=P.getStorageSync(k);return v===''||v==null?null:v}catch(e){return null}},
  setItem(k,v){try{P.setStorageSync(k,String(v))}catch(e){}}};
 const location={search:''};

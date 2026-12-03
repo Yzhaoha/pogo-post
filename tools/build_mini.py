@@ -1,6 +1,8 @@
 """Build the WeChat / Douyin mini-game versions of 蹦蹦快递 from index.html.
 
-usage: python3 tools/build_mini.py
+usage: python3 tools/build_mini.py [--name 中文名]
+  --name  the game's Chinese name shown in game and in share titles (default 蹦蹦快递);
+          the WeChat project in Yzhaoha/pogo-post-wechat is built with --name 蹦蹦小邮差
   dist/wechat/   game.js + game.json + project.config.json  (open this folder in 微信开发者工具)
   dist/douyin/   game.js + game.json + project.config.json  (open this folder in 抖音开发者工具)
   mini-preview/  index.html + game.js: the same game.js running in a browser on a fake wx,
@@ -12,7 +14,11 @@ The game code is the web version's script. Four parts are swapped for mini/*.js:
   sdk.js      replaces "SDK / ads" + "input": rewarded video / interstitial ads, touch input
   boot.js     replaces "boot"
 """
-import json, pathlib, re
+import argparse, json, pathlib, re
+
+ap = argparse.ArgumentParser()
+ap.add_argument('--name', default='蹦蹦快递')
+NAME = ap.parse_args().name
 
 root = pathlib.Path(__file__).resolve().parent.parent
 mini = root / 'mini'
@@ -37,16 +43,29 @@ js = swap(js, 'UI', 'SDK / ads', part('ui.js'))
 js = swap(js, 'SDK / ads', 'update', part('sdk.js'))
 js = swap(js, 'boot', None, part('boot.js'))
 game = part('prelude.js').rstrip() + '\n' + js + '\n})();\n})();\n'
+# mini/*.js say 蹦蹦快递; the web text table says 弹簧快递 (only zh is used in the mini build)
+game = game.replace('蹦蹦快递', NAME).replace("name:'弹簧快递'", "name:'%s'" % NAME, 1)
 # older phone JS engines (and the Douyin IDE's ES5 compile) choke on ?? and ?.
 game = game.replace('(GS.cfT??now)', '(GS.cfT!=null?GS.cfT:now)')
+for a, b in [
+        ('(GS.backdropOrigin??GS.cam.x)', '(GS.backdropOrigin!=null?GS.backdropOrigin:GS.cam.x)'),
+        ('!image?.naturalWidth', '!(image&&image.naturalWidth)'),
+        ("theme?.[1]||", "(theme&&theme[1])||"),
+        ("theme?.[2]||", "(theme&&theme[2])||"),
+        ('harborThemes[chapter]?.[3]||', '(harborThemes[chapter]&&harborThemes[chapter][3])||'),
+        ('if(art?.naturalWidth)', 'if(art&&art.naturalWidth)')]:
+    game = game.replace(a, b)
+# wx / tt images only promise width / height (no naturalWidth); for a plain loaded image both are the
+# intrinsic size, and every naturalWidth / naturalHeight in the game is read off an image
+game = game.replace('.naturalWidth', '.width').replace('.naturalHeight', '.height')
 bad = re.findall(r'.{30}(?:\?\?|\?\.(?=[A-Za-z_$\[(])).{10}', game)
 assert not bad, 'newer syntax left in game.js, rewrite it: %r' % bad
 
 game_json = {'deviceOrientation': 'portrait', 'showStatusBar': False, 'networkTimeout': {'request': 5000}}
 projects = {
-    'wechat': {'description': '蹦蹦快递', 'projectname': 'bengbeng-kuaidi', 'compileType': 'game', 'appid': 'touristappid',
+    'wechat': {'description': NAME, 'projectname': 'bengbeng-kuaidi', 'compileType': 'game', 'appid': 'touristappid',
                'setting': {'urlCheck': False, 'es6': True, 'enhance': True, 'minified': True, 'postcss': False}},
-    'douyin': {'description': '蹦蹦快递', 'projectname': 'bengbeng-kuaidi', 'appid': '',
+    'douyin': {'description': NAME, 'projectname': 'bengbeng-kuaidi', 'appid': '',
                'setting': {'urlCheck': False, 'es6': True, 'minified': True}},
 }
 for name, proj in projects.items():
