@@ -35,7 +35,10 @@ const _raf=_RAF||(P.requestAnimationFrame?P.requestAnimationFrame.bind(P):f=>set
 const raf=f=>_raf(()=>f(performance.now())); // the game compares the frame time with performance.now(): give both the same clock
 const document={hidden:false,title:'',documentElement:{lang:'zh-CN'},
  getElementById:el,querySelectorAll:()=>[],addEventListener,
- createElement:t=>t==='canvas'?P.createCanvas():el('_'+t)};
+ createElement(t){
+  if(t==='canvas')return P.createCanvas();
+  if(t==='img')return P.createImage();
+  return el('_'+t)}};
 const localStorage={getItem(k){try{const v=P.getStorageSync(k);return v===''||v==null?null:v}catch(e){return null}},
  setItem(k,v){try{P.setStorageSync(k,String(v))}catch(e){}}};
 const location={search:''};
