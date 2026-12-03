@@ -199,13 +199,22 @@ function drawTip(c,now){const e=$('tip');if(e.hidden)return;const k=ease((now-UI
  ls.forEach((l,n)=>ui.text(c,l,CW/2,y+8+11+n*22,{size:17}));c.restore()}
 function iconBtn(c,id,x,y,label){const pr=UI.press&&UI.press.id===id;c.save();c.fillStyle=C_INK;rr(c,x,y+3,46,46,14);c.fill();c.fillStyle='#fff';c.strokeStyle=C_INK;c.lineWidth=3;rr(c,x,y+(pr?2:0),46,46,14);c.fill();c.stroke();
  ui.text(c,label,x+23,y+23+(pr?2:0),{size:20});c.restore();ui.hit(id,x-6,y-6,58,58,()=>$(id).click())}
-// opening screen with the 健康游戏忠告 that Chinese game platforms expect
+// opening screen with the 健康游戏忠告, 适龄提示 and 软著登记号 that Chinese game platforms expect
+// AGE: 适龄提示 shown as a badge (top left, away from the capsule) and one line under the advice.
+// SOFT_REG: 软件著作权登记号; leave '' until the certificate arrives, the line is hidden while empty.
+const AGE=8,SOFT_REG='';
 UI.splashEnd=performance.now()+2200;
 function drawSplash(c,now){const k=Math.min(1,(UI.splashEnd-now)/300);c.save();c.globalAlpha=k;c.fillStyle='#9fd8ff';c.fillRect(0,0,CW,CH);
  const fs=Math.min(72,CW*0.15);c.save();c.translate(CW/2,CH*0.36);c.rotate(-4*Math.PI/180);c.font=ui.font(fs);c.textAlign='center';c.textBaseline='middle';c.lineJoin='round';
  c.fillStyle=C_INK;c.fillText(T('name'),0,6);c.lineWidth=6;c.strokeStyle=C_INK;c.strokeText(T('name'),0,0);c.fillStyle=C_Y;c.fillText(T('name'),0,0);c.restore();
+ // age badge
+ const bx=12,by=SAFE.top,bw=52,bh=60;c.fillStyle=C_INK;rr(c,bx,by+3,bw,bh,10);c.fill();c.fillStyle='#3cae5c';c.strokeStyle=C_INK;c.lineWidth=3;rr(c,bx,by,bw,bh,10);c.fill();c.stroke();
+ ui.text(c,AGE+'+',bx+bw/2,by+24,{size:24,weight:900,color:'#fff'});ui.text(c,'适龄提示',bx+bw/2,by+48,{size:10,weight:900,color:'#fff'});
  const L=['抵制不良游戏，拒绝盗版游戏。','注意自我保护，谨防受骗上当。','适度游戏益脑，沉迷游戏伤身。','合理安排时间，享受健康生活。'];
- ui.text(c,'健康游戏忠告',CW/2,SAFE.bottom-120,{size:14,weight:900,color:C_INK});L.forEach((l,n)=>ui.text(c,l,CW/2,SAFE.bottom-96+n*20,{size:13,weight:700,color:'rgba(43,35,64,0.8)'}));c.restore()}
+ const extra=['本游戏适合 '+AGE+' 周岁以上用户'];if(SOFT_REG)extra.push('软件著作权登记号：'+SOFT_REG);
+ const y0=SAFE.bottom-120-extra.length*20;
+ ui.text(c,'健康游戏忠告',CW/2,y0,{size:14,weight:900,color:C_INK});L.forEach((l,n)=>ui.text(c,l,CW/2,y0+24+n*20,{size:13,weight:700,color:'rgba(43,35,64,0.8)'}));
+ extra.forEach((l,n)=>ui.text(c,l,CW/2,y0+108+n*20,{size:12,weight:700,color:'rgba(43,35,64,0.7)'}));c.restore()}
 // draws whatever is open; called after the game's own render() every frame
 function drawUI(c){UI.hits=[];const now=performance.now();c.save();c.setTransform(DPR,0,0,DPR,0,0);c.textBaseline='middle';
  if(now<UI.splashEnd){drawSplash(c,now);c.restore();ui.hit('splash',0,0,CW,CH,()=>{});return}
