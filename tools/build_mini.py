@@ -53,12 +53,20 @@ for a, b in [
         ("theme?.[1]||", "(theme&&theme[1])||"),
         ("theme?.[2]||", "(theme&&theme[2])||"),
         ('harborThemes[chapter]?.[3]||', '(harborThemes[chapter]&&harborThemes[chapter][3])||'),
-        ('if(art?.naturalWidth)', 'if(art&&art.naturalWidth)')]:
+        ('if(art?.naturalWidth)', 'if(art&&art.naturalWidth)'),
+        ('GS.finale?.time>=', '(GS.finale&&GS.finale.time)>=')]:
     game = game.replace(a, b)
+# wx / tt WebAudio nodes return undefined from connect() (browsers return the target), and the nodes can't be
+# patched at runtime, so split every a.connect(b).connect(c) into a.connect(b);b.connect(c)
+while True:
+    g2 = re.sub(r'([\w$.]+)\.connect\(([\w$.]+)\)\.connect\(', r'\1.connect(\2);\2.connect(', game)
+    if g2 == game: break
+    game = g2
+assert not re.search(r'\.connect\([^()]*\)\.connect', game), 'chained connect() left in game.js'
 # wx / tt images only promise width / height (no naturalWidth); for a plain loaded image both are the
 # intrinsic size, and every naturalWidth / naturalHeight in the game is read off an image
 game = game.replace('.naturalWidth', '.width').replace('.naturalHeight', '.height')
-bad = re.findall(r'.{30}(?:\?\?|\?\.(?=[A-Za-z_$\[(])).{10}', game)
+bad = re.findall(r'.{0,30}(?:\?\?|\?\.(?=[A-Za-z_$\[(])).{0,10}', game)
 assert not bad, 'newer syntax left in game.js, rewrite it: %r' % bad
 
 game_json = {'deviceOrientation': 'portrait', 'showStatusBar': False, 'networkTimeout': {'request': 5000}}

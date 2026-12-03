@@ -32,11 +32,13 @@ try{P.onShareAppMessage&&P.onShareAppMessage(()=>({title:'踩着跳跳杆送快�
 try{P.onShareTimeline&&P.onShareTimeline(()=>({title:'蹦蹦快递：一件都不能掉！'}))}catch(e){}
 
 /* ================= input ================= */
-function down(){if(GS.mode==='play'){GS.hold=true;ac()}}
+// audio must never block input: on some phones the WebAudio context throws on create / resume
+function acSafe(){try{ac()}catch(e){console.error('audio',e)}}
+function down(){if(GS.mode==='play'){GS.hold=true;acSafe()}}
 function up(){GS.hold=false}
 let touchN=0,gameTouch=false;
 function tpos(e){const t=(e.changedTouches&&e.changedTouches[0])||(e.touches&&e.touches[0])||e;return[t.clientX!=null?t.clientX:t.x,t.clientY!=null?t.clientY:t.y]}
-P.onTouchStart(e=>{touchN=(e.touches&&e.touches.length)||1;GS.inp='touch';ac();const[x,y]=tpos(e);const h=uiHit(x,y);
+P.onTouchStart(e=>{touchN=(e.touches&&e.touches.length)||1;GS.inp='touch';acSafe();const[x,y]=tpos(e);const h=uiHit(x,y);
  if(h){UI.press=h;return}
  if(!uiModal()){gameTouch=true;down()}});
 P.onTouchEnd(e=>{touchN=(e.touches&&e.touches.length)||0;const[x,y]=tpos(e);const p=UI.press;

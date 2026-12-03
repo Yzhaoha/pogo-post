@@ -665,16 +665,16 @@ addEventListener('resize',resize);resize();
 /* ================= audio ================= */
 let AC=null,chOsc=null,chGain=null;
 function ac(){if(!AC){try{AC=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(AC&&AC.state==='suspended'&&!adMute)AC.resume();return AC}
-function tone(f,f2,dur,type,vol,delay){if(muted||adMute||platMute)return;const a=ac();if(!a)return;const t=a.currentTime+(delay||0);const o=a.createOscillator(),g=a.createGain();o.type=type||'sine';o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+dur);g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(vol||0.2,t+0.01);g.gain.exponentialRampToValueAtTime(0.0001,t+dur);o.connect(g).connect(a.destination);o.start(t);o.stop(t+dur+0.02)}
-function noise(dur,vol,freq){if(muted||adMute||platMute)return;const a=ac();if(!a)return;const n=a.sampleRate*dur|0,b=a.createBuffer(1,n,a.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*(1-i/n);const s=a.createBufferSource();s.buffer=b;const f=a.createBiquadFilter();f.type='lowpass';f.frequency.value=freq||1200;const g=a.createGain();g.gain.value=vol||0.2;s.connect(f).connect(g).connect(a.destination);s.start()}
+function tone(f,f2,dur,type,vol,delay){if(muted||adMute||platMute)return;const a=ac();if(!a)return;const t=a.currentTime+(delay||0);const o=a.createOscillator(),g=a.createGain();o.type=type||'sine';o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+dur);g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(vol||0.2,t+0.01);g.gain.exponentialRampToValueAtTime(0.0001,t+dur);o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+dur+0.02)}
+function noise(dur,vol,freq){if(muted||adMute||platMute)return;const a=ac();if(!a)return;const n=a.sampleRate*dur|0,b=a.createBuffer(1,n,a.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*(1-i/n);const s=a.createBufferSource();s.buffer=b;const f=a.createBiquadFilter();f.type='lowpass';f.frequency.value=freq||1200;const g=a.createGain();g.gain.value=vol||0.2;s.connect(f);f.connect(g);g.connect(a.destination);s.start()}
 function chargeSnd(on,c){if(muted||adMute||platMute)on=false;const a=on?ac():AC;if(!a)return;
- if(on&&!chOsc){chOsc=a.createOscillator();chGain=a.createGain();chOsc.type='triangle';chGain.gain.value=0.0001;chOsc.connect(chGain).connect(a.destination);chOsc.start();chGain.gain.exponentialRampToValueAtTime(0.05,a.currentTime+0.05)}
+ if(on&&!chOsc){chOsc=a.createOscillator();chGain=a.createGain();chOsc.type='triangle';chGain.gain.value=0.0001;chOsc.connect(chGain);chGain.connect(a.destination);chOsc.start();chGain.gain.exponentialRampToValueAtTime(0.05,a.currentTime+0.05)}
  if(chOsc){if(on){chOsc.frequency.setTargetAtTime(160+c*420+(c>=1?Math.sin(performance.now()/40)*30:0),a.currentTime,0.02)}else{try{chGain.gain.setTargetAtTime(0.0001,a.currentTime,0.02);chOsc.stop(a.currentTime+0.1)}catch(e){}chOsc=null}}}
 /* background music: a small looping tune, scheduled a little ahead on the audio clock */
 const MEL=[76,0,79,76,72,0,74,76, 72,0,76,72,69,0,72,0, 77,0,81,77,72,0,74,77, 79,0,74,79,83,0,79,0,
  81,0,77,81,84,0,81,77, 79,0,74,79,83,0,79,74, 76,0,79,76,71,0,74,76, 72,0,69,72,74,0,71,0],ROOT=[36,33,41,43,41,43,40,45];
 let mGain=null,mNext=0,mStep=0;
-function mNote(m,t,dur,type,vol){const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=440*Math.pow(2,(m-69)/12);g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+0.012);g.gain.exponentialRampToValueAtTime(0.0001,t+dur);o.connect(g).connect(mGain);o.start(t);o.stop(t+dur+0.02)}
+function mNote(m,t,dur,type,vol){const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=440*Math.pow(2,(m-69)/12);g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+0.012);g.gain.exponentialRampToValueAtTime(0.0001,t+dur);o.connect(g);g.connect(mGain);o.start(t);o.stop(t+dur+0.02)}
 function musicTick(){if(!AC||AC.state!=='running')return;if(!mGain){mGain=AC.createGain();mGain.connect(AC.destination);mNext=0}
  const on=!(muted||platMute||adMute);mGain.gain.setTargetAtTime(on?(GS.mode==='crash'?0.35:1):0,AC.currentTime,0.08);
  const far=GS.L&&GS.L.endless&&GS.s?Math.min(1,GS.s.lastP/90):0,sd=60/(124+26*far)/2;
@@ -682,7 +682,7 @@ function musicTick(){if(!AC||AC.state!=='running')return;if(!mGain){mGain=AC.cre
  while(mNext<AC.currentTime+0.3){const k=mStep%64,b=k%8,r=ROOT[k>>3],m=MEL[k],t=mNext;
   if(on){if(m)mNote(m,t,sd*1.7,'triangle',0.05);
    if(b===0)mNote(r,t,sd*1.8,'sine',0.11);else if(b===4)mNote(r+7,t,sd*1.6,'sine',0.09);else if(b===2||b===6)mNote(r+12,t,sd*0.8,'square',0.018);
-   if(b%2===1){const n=AC.sampleRate*0.03|0,bf=AC.createBuffer(1,n,AC.sampleRate),d=bf.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*(1-i/n);const src=AC.createBufferSource(),hp=AC.createBiquadFilter(),g=AC.createGain();src.buffer=bf;hp.type='highpass';hp.frequency.value=6000;g.gain.value=0.035;src.connect(hp).connect(g).connect(mGain);src.start(t)}}
+   if(b%2===1){const n=AC.sampleRate*0.03|0,bf=AC.createBuffer(1,n,AC.sampleRate),d=bf.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*(1-i/n);const src=AC.createBufferSource(),hp=AC.createBiquadFilter(),g=AC.createGain();src.buffer=bf;hp.type='highpass';hp.frequency.value=6000;g.gain.value=0.035;src.connect(hp);hp.connect(g);g.connect(mGain);src.start(t)}}
   mNext+=sd;mStep++}}
 setInterval(musicTick,90);
 function buzz(p){if(muted||platMute||adMute)return;try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}}
@@ -1068,11 +1068,13 @@ try{P.onShareAppMessage&&P.onShareAppMessage(()=>({title:'踩着跳跳杆送快�
 try{P.onShareTimeline&&P.onShareTimeline(()=>({title:'蹦蹦快递：一件都不能掉！'}))}catch(e){}
 
 /* ================= input ================= */
-function down(){if(GS.mode==='play'){GS.hold=true;ac()}}
+// audio must never block input: on some phones the WebAudio context throws on create / resume
+function acSafe(){try{ac()}catch(e){console.error('audio',e)}}
+function down(){if(GS.mode==='play'){GS.hold=true;acSafe()}}
 function up(){GS.hold=false}
 let touchN=0,gameTouch=false;
 function tpos(e){const t=(e.changedTouches&&e.changedTouches[0])||(e.touches&&e.touches[0])||e;return[t.clientX!=null?t.clientX:t.x,t.clientY!=null?t.clientY:t.y]}
-P.onTouchStart(e=>{touchN=(e.touches&&e.touches.length)||1;GS.inp='touch';ac();const[x,y]=tpos(e);const h=uiHit(x,y);
+P.onTouchStart(e=>{touchN=(e.touches&&e.touches.length)||1;GS.inp='touch';acSafe();const[x,y]=tpos(e);const h=uiHit(x,y);
  if(h){UI.press=h;return}
  if(!uiModal()){gameTouch=true;down()}});
 P.onTouchEnd(e=>{touchN=(e.touches&&e.touches.length)||0;const[x,y]=tpos(e);const p=UI.press;
@@ -1977,7 +1979,7 @@ function drawCourier(c,s,dead){const z=S*GS.cam.z,A=GS.anim;const X=W(s.x),Y=H(s
  }
  c.rotate(s.th);c.lineWidth=LW;c.strokeStyle=INK;c.lineJoin='round';c.lineCap='round';
  const sp=18*spring;const peg=-6-sp; // spring from 0 → peg
- const farewell=GS.finale?.time>=1.62;
+ const farewell=(GS.finale&&GS.finale.time)>=1.62;
  const pose=farewell?0:dead||Math.abs(s.th)>0.45||Math.abs(s.psi)>0.38?2:s.on<0?1:s.charging||(contact&&sinceLand<0.12)?3:0;
  const key=SK.sprite+pose,frame=frames[key];
  const usePose=frame&&(outfitPoses[key]||chapterArt).width;
