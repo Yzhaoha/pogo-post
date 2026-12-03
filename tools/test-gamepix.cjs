@@ -5,11 +5,61 @@ const fs = require('node:fs');
 const {pathToFileURL} = require('node:url');
 const {chromium} = require('playwright-core');
 
+// The release must reach the browser during the pause, without a blur or pointercancel.
+async function checkGroundCharge(page, debug, signal, state) {
+ const inputs = [
+  {name:'keyboard', end:'keyup', press:()=>page.keyboard.down('Space'), release:()=>page.keyboard.up('Space')},
+  {name:'touch', end:'pointerup',
+   press:()=>debug.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:480,y:280}]}),
+   release:()=>debug.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]})}
+ ];
+ await page.evaluate(()=>{
+  window.inputEvents=[];
+  for(const type of ['keyup','pointerup','pointercancel','blur']){
+   window.addEventListener(type,event=>{
+    if(event.isTrusted && (type!=='blur' || event.target===window))
+     window.inputEvents.push({type, pointerType:event.pointerType});
+   },true);
+  }
+ });
+ const outcomes=[];
+ for(const input of inputs){
+  await page.evaluate(()=>{fixture.start(0);inputEvents.length=0});
+  await input.press();
+  await page.waitForFunction(()=>fixture.read().charge>0.1);
+  const before=await state();
+  assert.equal(before.on,0);
+  await signal('pause');
+  await input.release();
+  const events=await page.evaluate(()=>inputEvents);
+  assert.deepEqual(events.map(e=>e.type),[input.end]);
+  if(input.name==='touch')assert.equal(events[0].pointerType,'touch');
+  await signal('resume');
+  await page.waitForFunction(t=>fixture.read().physicsTime>t+0.08,before.physicsTime);
+  const after=await state();
+  const outcome={input:input.name,resumeJumps:after.jumps-before.jumps,ground:after.on,freshJumps:null};
+  if(after.on===0){
+   await input.press();
+   await page.waitForFunction(()=>fixture.read().charge>0.1);
+   await input.release();
+   await page.waitForFunction(n=>fixture.read().jumps>n,after.jumps);
+   outcome.freshJumps=(await state()).jumps-after.jumps;
+  }
+  outcomes.push(outcome);
+ }
+ console.log('Ground charge regression:',outcomes);
+ for(const outcome of outcomes){
+  assert.equal(outcome.resumeJumps,0,outcome.input+' jumped on resume');
+  assert.equal(outcome.ground,0);
+  assert.equal(outcome.freshJumps,1);
+ }
+}
+
 async function main() {
  const file = process.argv[2], url = pathToFileURL(file).href;
  const browser = await chromium.launch({executablePath: process.env.CHROME_PATH, headless: true});
  try {
-  const page = await browser.newPage({viewport:{width:960,height:560}});
+  const page = await browser.newPage({viewport:{width:960,height:560},hasTouch:true});
   const errors = [];
   page.on('pageerror', err => errors.push(err.message));
   await page.route('https://integration.gamepix.com/sdk/v3/gamepix.sdk.js', route => route.fulfill({
@@ -31,7 +81,7 @@ async function main() {
     const result=await debug.send('Debugger.evaluateOnCallFrame',{callFrameId:event.callFrames[0].callFrameId,
      expression:`window.fixture={start:startLevel,win:onWin,shop:openShop,fail(){startLevel(3);GS.mode='crash';failsHere=3;
       GS.s.jumps=3;GS.s.safe={on:0,dx:0,y:GS.s.y,stack:[],claim:[],cpd:[]};showFail()},
-      read:()=>({level:GS.L.i,mode:GS.mode,x:GS.s.x,y:GS.s.y,jumps:GS.s.jumps,on:GS.s.on,coins:COINS,revived:GS.revived,muted,hostPaused,time:GS.time})}`});
+      read:()=>({level:GS.L.i,mode:GS.mode,x:GS.s.x,y:GS.s.y,jumps:GS.s.jumps,charge:GS.s.charge,physicsTime:GS.s.t,on:GS.s.on,coins:COINS,revived:GS.revived,muted,hostPaused,time:GS.time})}`});
     assert.ok(!result.exceptionDetails);
     await debug.send('Debugger.removeBreakpoint',{breakpointId:bp.breakpointId});
     await debug.send('Debugger.resume');resolve();
@@ -44,6 +94,8 @@ async function main() {
   const win=async()=>{await page.evaluate(()=>fixture.win());await page.locator('#winL').waitFor()};
   await page.waitForFunction(()=>window.fixture?.read().mode==='play');
   assert.deepEqual(await page.evaluate(()=>calls),['loading-100','loaded','start']);
+  await checkGroundCharge(page,debug,signal,state);
+  await page.evaluate(()=>fixture.start(0));
   await page.keyboard.down('Space');await page.waitForTimeout(460);await page.keyboard.up('Space');
   await page.waitForFunction(()=>fixture.read().on<0);
   await signal('pause');const mid=await state();await page.waitForTimeout(450);

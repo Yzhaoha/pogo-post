@@ -2410,7 +2410,7 @@ async function bootGamePix(){
    if(hostPaused)return;
    hostPauseAt=performance.now();hostPaused=true;
    document.body.inert=true;
-   chargeSnd(false);
+   cancelHold();
    if(AC)AC.suspend().catch(()=>{});
   });
   sdk.events.on('resume',()=>{
