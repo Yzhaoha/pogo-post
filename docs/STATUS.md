@@ -2,6 +2,13 @@
 
 > 新会话先读这一节就够开工；下面「历史记录」是逐日细节，要查某个功能怎么做的再翻。
 
+## ★ 12-04 创始人定的顺序（原话照录）
+- 原话：「gamepix等我把蹦蹦小邮差和药水骑士申请了软著之后去申请开发者账号，好友排行榜等这次备案通过之后再上，全国省份榜，先不花钱，等好友榜更新后正式上线游戏，有点收入再上省份榜」
+- **GamePix**：先等《蹦蹦小邮差》和《药水骑士》软著申请完，创始人再注册 GamePix 开发者账号。在那之前 `platform/gamepix-ads`（`2b1397e`）不动、不提交。
+- **好友排行榜**（`f43d56b`，已在 `claude/wechat-mini-prep`）：等这次微信备案通过后再上。上之前要先把备案材料里的「无排行」改成有好友排行，隐私指引加上微信好友关系，然后出新包。
+- **全国省份榜**：先不花钱、不开云开发。等带好友榜的版本正式上线、有收入以后再做。
+- 下一步：等微信 1.0.2 审核和备案结果；有真机问题时，本地线写进 Issue #1，由开发线修。
+
 ## ★ 12-03 GamePix 由云端线接手（Codex 已停）
 - 创始人决定 ChatGPT Codex 停止开发弹簧快递，GamePix 接入由云端开发线接手（总控会话转达）。优先级：微信第一，GamePix 第二。
 - **现有分支**：`platform/gamepix-web` `e6ad451`（只加 `tools/build_gamepix_preview.py`，无 SDK 的离线私测包）；`platform/gamepix-ads` = `e6ad451` + `233c0af`（GamePix v3 SDK：手动生命周期 `loading/loaded/gameStart`、宿主 `pause/resume` 冻结游戏和倒计时、插屏只在玩家手动点「下一关」且非第 1 关时请求、重来 / 自动下一关不放广告、激励视频只认 `success===true`）+ `6531a25`（宿主暂停时取消地面蓄力）。改的是 `index.html` 本体（`isGamePix`、`gameDelay`、`hostPaused`、`gamePixAd` 等），非 GamePix 构建行为不变。
